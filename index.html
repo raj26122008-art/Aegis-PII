@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Aegis PII</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <h1>Aegis PII</h1>
+      <p>Inspect and sanitize sensitive text locally in your browser.</p>
+    </div>
+    <div class="toolbar">
+      <fieldset class="mode-toggle">
+        <legend>Sanitization mode</legend>
+        <label><input type="radio" name="mode" value="A" checked> Full Mask</label>
+        <label><input type="radio" name="mode" value="B"> Partial Mask</label>
+        <label><input type="radio" name="mode" value="C"> Pseudonymize</label>
+      </fieldset>
+      <div class="file-controls">
+        <div class="file-picker" id="fileDropzone" tabindex="0" aria-label="Drop a TXT or CSV file here, or use the file picker">
+          <input type="file" id="fileInput" accept=".txt,.csv,text/plain,text/csv">
+          <label class="file-button" for="fileInput">Choose or drop a file</label>
+          <span id="fileName">TXT/CSV, up to 5 MB</span>
+        </div>
+        <button id="loadSample" type="button">Load Synthetic Sample</button>
+        <button id="clearBtn" type="button">Clear</button>
+        <button id="downloadBtn" type="button">Download Sanitized File</button>
+        <button id="copyBtn" type="button">Copy Sanitized Text</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="app-tabs" aria-label="Application sections">
+    <button class="tab-button active" type="button" data-tab="workspace" aria-selected="true">Workspace</button>
+    <button class="tab-button" type="button" data-tab="security" aria-selected="false">Security Tests</button>
+    <button class="tab-button" type="button" data-tab="promptLog" aria-selected="false">Prompt Log</button>
+  </nav>
+
+  <section id="workspacePanel" class="tab-panel">
+    <section class="audit-bar" aria-label="Detected entity counts">
+      <div class="card total">Total PII Detected: <span id="totalCount">0</span></div>
+      <div class="card email">Emails: <span id="countEmail">0</span></div>
+      <div class="card phone">Phones: <span id="countPhone">0</span></div>
+      <div class="card ip">IP Addresses: <span id="countIP">0</span></div>
+      <div class="card pan">PANs: <span id="countPAN">0</span></div>
+      <div class="card aadhaar">Aadhaar: <span id="countAadhaar">0</span></div>
+      <div class="card card">Cards: <span id="countCard">0</span></div>
+      <div class="card false-positive">Invalid Card Candidates: <span id="countFalsePositive">0</span></div>
+    </section>
+
+    <main class="main-content">
+      <section class="left-pane" aria-labelledby="inputHeading">
+        <h2 id="inputHeading">Original text</h2>
+        <div class="input-container">
+          <textarea id="inputText" placeholder="Paste or type text here..." aria-label="Original text"></textarea>
+          <div class="editor-footer">
+            <span><span id="characterCount">0</span> characters</span>
+            <span><span id="lineCount">1</span> lines</span>
+            <button id="toggleViewBtn" type="button">Show Highlighted</button>
+          </div>
+        </div>
+        <div id="highlightedSource" class="highlighted-view" hidden></div>
+      </section>
+      <section class="right-pane" aria-labelledby="outputHeading">
+        <h2 id="outputHeading">Sanitized output</h2>
+        <div id="output" class="output" aria-live="polite"></div>
+        <details id="mappingTable" class="mapping-table" hidden>
+          <summary>Pseudonym Mapping Table</summary>
+          <table id="mapping"></table>
+        </details>
+      </section>
+    </main>
+  </section>
+
+  <section id="securityPanel" class="tab-panel info-panel" hidden>
+    <h2>Local security test runner</h2>
+    <p>Runs synthetic checks in this browser only. Test values are not uploaded or stored.</p>
+    <button id="runSecurityTests" type="button">Run Security Tests</button>
+    <p id="securityTestSummary" role="status">No tests have run yet.</p>
+    <ul id="securityTestResults" class="test-results"></ul>
+  </section>
+
+  <section id="promptLogPanel" class="tab-panel info-panel prompt-log" hidden>
+    <h2>Prompt Log</h2>
+    <p>This app performs all detection and redaction locally in browser memory. It does not call external APIs.</p>
+    <h3>Project scope</h3>
+    <ul>
+      <li>Detect emails, Indian and international phone formats, IPv4/IPv6, PAN, Aadhaar-like values, and Luhn-valid card numbers.</li>
+      <li>Support full masking, partial masking, and consistent document-level pseudonyms.</li>
+      <li>Accept pasted text or local TXT/CSV files, show highlighted input and sanitized output, and download sanitized files.</li>
+      <li>Use synthetic examples for samples and security checks; never send input text over the network.</li>
+    </ul>
+    <h3>Known limitations</h3>
+    <p>Pattern detection can miss unusual formats and may flag false positives. Review output before sharing. Pseudonymization is not encryption or irreversible anonymization.</p>
+  </section>
+
+  <footer>
+    <p>Private by design: all processing stays in this browser. Review results before sharing.</p>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

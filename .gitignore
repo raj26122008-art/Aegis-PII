@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv/
+coverage/
+.DS_Store
+.env
+.env.*
+*.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

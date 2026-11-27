@@ -1,2 +1,0 @@
-# Aegis-PII
-HACKATHON PROJECT
